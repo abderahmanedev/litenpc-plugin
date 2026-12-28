@@ -1,9 +1,10 @@
 <div align="center">
   <h1>LiteNPC</h1>
-  <p>A lightweight PaperMC plugin for creating and managing custom NPCs with animations and spaced name support.</p>
+  <p>Super-lightweight packet-based NPC plugin for PaperMC servers, powered by <strong>PacketEvents</strong>.</p>
   <p>
-    <img src="https://img.shields.io/badge/Paper-26.3-00AEEF?style=for-the-badge" alt="Paper 26.3" />
-    <img src="https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21" />
+    <img src="https://img.shields.io/badge/Paper-1.21%2B-00AEEF?style=for-the-badge" alt="Paper 1.21+" />
+    <img src="https://img.shields.io/badge/Dependency-PacketEvents-5865F2?style=for-the-badge" alt="PacketEvents" />
+    <img src="https://img.shields.io/badge/Java-21%2B-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21+" />
     <img src="https://img.shields.io/github/license/abderahmanedev/litenpc-plugin?style=for-the-badge" alt="License" />
     <img src="https://img.shields.io/github/v/release/abderahmanedev/litenpc-plugin?style=for-the-badge&label=Release" alt="Latest Release" />
   </p>
@@ -13,25 +14,61 @@
 
 ## Overview
 
-**LiteNPC** provides a clean, lightweight way to spawn and control custom NPCs on PaperMC servers with minimal overhead.
+**LiteNPC** is a lightweight packet-based NPC plugin powered by **PacketEvents**, allowing server administrators to create, customize, animate, and manage interactive NPCs with minimal server overhead.
 
 ## Features
 
-- **NPC Command Handling:** Structured command interface for creating and managing NPCs in-game.
-- **Animation Support:** Built-in support for NPC animations and behavior updates.
-- **Spaced Name Support:** Handles NPC display names that include spaces reliably.
-- **Lightweight Design:** Focused on clean execution for PaperMC environments.
+- **Packet-Based Architecture:** Uses PacketEvents to handle NPCs efficiently without heavy entity overhead.
+- **Full Appearance & Behavior Control:** Supports skins, renaming (including spaced names), poses, seat offsets, equipment, animations, and look-close behavior.
+- **Multi-Line Holograms:** Add and clear text lines above NPCs (`addline` / `clearlines`).
+- **Interactive Commands:** Attach custom actions/commands to NPCs (`cmd`).
+- **Optional PlaceholderAPI Support:** Integrates with **PlaceholderAPI** when installed.
 
-## Requirements
+## Requirements & Dependencies
 
-- **Server Software:** Paper *(check `build.gradle` or `pom.xml` for the exact Paper API version)*
-- **Java:** `21+` *(check your build configuration if a newer JDK is targeted)*
+| Dependency | Status | Notes |
+| :--- | :--- | :--- |
+| **Paper** | Required | API version `1.21+` |
+| **PacketEvents** | Required | Must be installed in `plugins/` for LiteNPC to load |
+| **Java** | Required | Java `21+` *(verify exact target in your build file)* |
+| **PlaceholderAPI** | Optional | Soft dependency for placeholder support |
+
+## Commands
+
+**Base command:** `/npc` (alias: `/litenpc`)
+
+| Subcommand | Purpose |
+| :--- | :--- |
+| `create` | Create a new NPC |
+| `select` | Select an existing NPC to edit |
+| `remove` | Remove an NPC |
+| `list` | List all created NPCs |
+| `tp` | Teleport to an NPC |
+| `movehere` | Move the selected NPC to your location |
+| `skin` | Set or update the NPC skin |
+| `rename` | Rename the NPC |
+| `addline` | Add a text line above the NPC |
+| `clearlines` | Clear all text lines above the NPC |
+| `lookclose` | Toggle/configure look-at-player behavior |
+| `equip` | Equip items or armor on the NPC |
+| `cmd` | Configure click commands for the NPC |
+| `pose` | Change the NPC pose |
+| `seat-offset` | Adjust vertical seat offset |
+| `anim` | Play or manage NPC animations |
+| `reload` | Reload plugin configuration/data |
+
+## Permissions
+
+| Permission | Description | Default |
+| :--- | :--- | :--- |
+| `litenpc.admin` | Allows full management of LiteNPCs | `op` |
 
 ## Installation
 
-1. Download the latest `.jar` from the [Releases](https://github.com/abderahmanedev/litenpc-plugin/releases) tab.
-2. Place it inside your server's `plugins/` folder.
-3. Restart the server and configure your NPCs using the plugin commands.
+1. Install **PacketEvents** into your server's `plugins/` folder *(required)*.
+2. *(Optional)* Install **PlaceholderAPI** if you want placeholder support.
+3. Download the latest `LiteNPC` `.jar` from the [Releases](https://github.com/abderahmanedev/litenpc-plugin/releases) page and place it inside `plugins/`.
+4. Restart the server and run `/npc list` or `/npc create` in-game to get started.
 
 ## Building from Source
 
@@ -40,8 +77,8 @@ git clone [https://github.com/abderahmanedev/litenpc-plugin.git](https://github.
 cd litenpc-plugin
 ```
 
-- **If using Gradle:** `.\gradlew.bat clean build` (output in `build/libs/`)
-- **If using Maven:** `mvn clean package` (output in `target/`)
+- **Gradle:** `.\gradlew.bat clean build` (output in `build/libs/`)
+- **Maven:** `mvn clean package` (output in `target/`)
 
 ## Author
 
