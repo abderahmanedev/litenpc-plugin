@@ -1,0 +1,20 @@
+name: LiteNPC
+version: '${version}'
+main: dev.litenpc.LiteNpcPlugin
+api-version: '1.21'
+description: Super-lightweight packet-based NPC plugin powered by PacketEvents
+author: LiteNPC
+depend: [packetevents]
+softdepend: [PlaceholderAPI]
+
+commands:
+  npc:
+    description: Manage LiteNPC packet NPCs
+    usage: /npc <create|select|remove|list|tp|movehere|skin|rename|addline|clearlines|lookclose|equip|cmd|pose|seat-offset|anim|reload>
+    permission: litenpc.admin
+    aliases: [litenpc]
+
+permissions:
+  litenpc.admin:
+    description: Allows full management of LiteNPCs
+    default: op

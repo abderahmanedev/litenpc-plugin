@@ -1,0 +1,46 @@
+# Build outputs (Gradle and Maven)
+.gradle/
+build/
+target/
+out/
+bin/
+*.class
+
+# Local test server and runtime files
+run/
+server/
+plugins/
+world/
+world_nether/
+world_the_end/
+logs/
+crash-reports/
+*.log
+
+# Compiled JARs (keep Gradle/Maven wrappers)
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Local launcher scripts
+*.bat
+!gradlew.bat
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+secrets.json
+local.properties
+*.key
+*.pem
+
+# IDE and OS files
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+Thumbs.db
+Desktop.ini
+.DS_Store

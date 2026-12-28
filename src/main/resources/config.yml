@@ -1,0 +1,23 @@
+# LiteNPC Configuration
+# Designed for near-zero MSPT and minimal memory usage
+
+# Render distance in blocks for spawning/despawning packet NPCs
+render-distance: 48.0
+
+# Distance in blocks within which NPCs with lookClose enabled will track players
+look-distance: 8.0
+
+# Async visibility & look-close update interval in ticks (4 ticks = 200ms)
+update-interval-ticks: 4
+
+# Ticks after spawning before sending PLAYER_INFO_REMOVE to hide from Tab while keeping skin
+tab-remove-delay-ticks: 40
+
+# Global default interact debounce cooldown in milliseconds
+default-click-cooldown-ms: 300
+
+# Async save debounce delay in ticks after modifying an NPC (20 ticks = 1 second)
+save-debounce-ticks: 40
+
+# Skin cache expiration in hours (0 = never expire automatically)
+skin-cache-ttl-hours: 168
